@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The Corujinha mascot (Caio's plumage) as the tab icon; same drawing as src/components/owl.tsx -->
+  <circle cx="32" cy="32" r="30" fill="#fde6cf"/>
+  <ellipse cx="27.4" cy="56.6" rx="3.2" ry="1.8" fill="#f28c1c"/>
+  <ellipse cx="36.6" cy="56.6" rx="3.2" ry="1.8" fill="#f28c1c"/>
+  <path d="M20.4 36.5 C17.4 41 17.6 48.5 21.4 53 C22.4 49 23.6 43 24 37.5 Z" fill="#a9561f"/>
+  <path d="M43.6 36.5 C46.6 41 46.4 48.5 42.6 53 C41.6 49 40.4 43 40 37.5 Z" fill="#a9561f"/>
+  <path d="M31.4 14.6 C29.6 13.2 27.4 13 26.4 14 C26.2 15 28.4 15.6 30.4 16.2 Z" fill="#c96f30"/>
+  <path d="M33 14.8 C33.6 12.6 34.2 11.2 35 11 C36.6 11.2 38.4 13 39.6 15.6 Z" fill="#c96f30"/>
+  <path d="M32 14.4 C42.6 14.4 48.6 21.6 48.6 29 C48.6 34 46.4 37.4 44.8 39.6 C44.8 50 39.6 55.6 32 55.6 C24.4 55.6 19.2 50 19.2 39.6 C17.6 37.4 15.4 34 15.4 29 C15.4 21.6 21.4 14.4 32 14.4 Z" fill="#c96f30"/>
+  <ellipse cx="32" cy="45.6" rx="8.8" ry="9.8" fill="#f3c59c"/>
+  <path d="M27.2 42.4 q1.4 1.6 2.9 0 M30.4 42.4 q1.4 1.6 2.9 0 M26.6 47.6 q1.3 1.5 2.7 0 M29.6 47.6 q1.3 1.5 2.7 0 M32.6 47.6 q1.3 1.5 2.7 0" fill="none" stroke="#c99a74" stroke-width="0.9" stroke-linecap="round"/>
+  <circle cx="24.8" cy="29" r="7.4" fill="#fff8ec"/>
+  <circle cx="24.8" cy="29" r="5.3" fill="#ffc23d"/>
+  <circle cx="25.7" cy="28.8" r="3" fill="#4a2a14"/>
+  <circle cx="26.8" cy="27.6" r="0.95" fill="#fff"/>
+  <circle cx="39.2" cy="29" r="7.4" fill="#fff8ec"/>
+  <circle cx="39.2" cy="29" r="5.3" fill="#ffc23d"/>
+  <circle cx="40.1" cy="28.8" r="3" fill="#4a2a14"/>
+  <circle cx="41.2" cy="27.6" r="0.95" fill="#fff"/>
+  <path d="M29.9 33.4 C30.6 32.4 33.4 32.4 34.1 33.4 C33.6 35 32.8 36.4 32 37.6 C31.2 36.4 30.4 35 29.9 33.4 Z" fill="#f28c1c"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+</svg>
