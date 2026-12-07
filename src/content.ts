@@ -4,23 +4,23 @@ export type Lang = 'en' | 'pt';
 export function getContent(lang: Lang) {
   const en = lang === 'en';
   const T = en ? {
-    nWork: 'Work', nEdu: 'Education', nAbout: 'About', nProjects: 'Projects', nPhotos: 'Photos', nBooks: 'Books I’ve read', nWriting: 'Writing',
+    nWork: 'Work', nEdu: 'Education', nAbout: 'About', nProjects: 'Projects', nPhotos: 'Photos', nBooks: 'What I’ve been reading', nWriting: 'Writing',
     title: 'I build AI and quant systems for investing, currently at JMR Investing.',
     eduCS: 'B.Sc. in Computer Science', eduDS: 'Specialization in Data Science',
     coruj: 'An AI English speaking coach for Brazilians. You talk, it talks back, and every mistake comes back explained in Portuguese.',
     photosIntro: 'Trips, cars and whatever else ends up on my camera roll.', 
     underfit: 'BUILDING A LONG-SHORT EQUITY PORTFOLIO IN PUBLIC', personalName: 'Personal', personal: 'ESSAYS AND OPINIONS', allSubstack: 'All on Substack',
     footHead: 'Ideas and only ideas can light the darkness.', fElsewhere: 'Elsewhere', orLinkedin: 'or message me on',
-    nConsult: 'Consulting', helpLabel: 'What I can help with', consultTitle: 'One-hour session', consultText: 'If you’re stuck on something in investing, data or AI, we can spend an hour on it together. I’ll share what I’ve learned so far and send you a short written summary afterwards. Payment is made when you book.', consultTag1: '60 min', consultTag2: 'Video call', consultTag3: 'English or Portuguese', introTitle: 'Intro call', introText: 'Tell me what you’re working on and we’ll see whether I’m the right person to help. No commitment.', free: 'Free', introCta: 'Book intro call', consultCta: 'Book a session', consultAlt: 'or open the booking page',
+    nConsult: 'Let’s talk', helpLabel: 'What I can help with', consultTitle: 'One-hour session', consultText: 'If you’re stuck on something in investing, data or AI, we can spend an hour on it together. I’ll share what I’ve learned so far and send you a short written summary afterwards. Payment is made when you book.', consultTag1: '60 min', consultTag2: 'Video call', consultTag3: 'English or Portuguese', introTitle: 'Intro call', introText: 'Tell me what you’re working on and we’ll see whether I’m the right person to help. No commitment.', free: 'Free', introCta: 'Book intro call', consultCta: 'Book a session', consultAlt: 'or open the booking page',
   } : {
-    nWork: 'Trajetória', nEdu: 'Formação', nAbout: 'Sobre', nProjects: 'Projetos', nPhotos: 'Fotos', nBooks: 'Livros que li', nWriting: 'Escrita',
+    nWork: 'Trajetória', nEdu: 'Formação', nAbout: 'Sobre', nProjects: 'Projetos', nPhotos: 'Fotos', nBooks: 'O que tenho lido', nWriting: 'Escrita',
     title: 'Construo sistemas de IA e quant para investimentos, hoje na JMR Investing.',
     eduCS: 'Bacharelado em Ciência da Computação', eduDS: 'Especialização em Ciência de Dados',
     coruj: 'Um coach de conversação em inglês com IA, feito para brasileiros. Você fala, ele responde, e cada erro volta explicado em português.',
     photosIntro: 'Viagens, carros e o que mais for parar no rolo da câmera.', 
     underfit: 'MONTANDO UMA CARTEIRA LONG-SHORT DE AÇÕES EM PÚBLICO', personalName: 'Pessoal', personal: 'ENSAIOS E OPINIÕES', allSubstack: 'Tudo no Substack',
     footHead: 'Ideias e somente ideias podem iluminar a escuridão.', fElsewhere: 'Por aí', orLinkedin: 'ou me chame no',
-    nConsult: 'Consultoria', helpLabel: 'Como posso ajudar', consultTitle: 'Sessão de uma hora', consultText: 'Se você está travado em algo de investimentos, dados ou IA, podemos passar uma hora juntos nisso. Compartilho o que aprendi até aqui e depois te mando um resumo curto por escrito. O pagamento é feito no agendamento.', consultTag1: '60 min', consultTag2: 'Videochamada', consultTag3: 'Inglês ou português', introTitle: 'Conversa inicial', introText: 'Me conte no que você está trabalhando e vemos juntos se sou a pessoa certa para ajudar. Sem compromisso.', free: 'Grátis', introCta: 'Agendar conversa', consultCta: 'Agendar', consultAlt: 'ou abra a página de agendamento',
+    nConsult: 'Vamos conversar', helpLabel: 'Como posso ajudar', consultTitle: 'Sessão de uma hora', consultText: 'Se você está travado em algo de investimentos, dados ou IA, podemos passar uma hora juntos nisso. Compartilho o que aprendi até aqui e depois te mando um resumo curto por escrito. O pagamento é feito no agendamento.', consultTag1: '60 min', consultTag2: 'Videochamada', consultTag3: 'Inglês ou português', introTitle: 'Conversa inicial', introText: 'Me conte no que você está trabalhando e vemos juntos se sou a pessoa certa para ajudar. Sem compromisso.', free: 'Grátis', introCta: 'Agendar conversa', consultCta: 'Agendar', consultAlt: 'ou abra a página de agendamento',
   };
   const bio = en ? [
     'I grew up in Timbó, a small town in Santa Catarina, and started working in 2013 answering support calls at Unifique, the state’s largest internet provider. A year and a half later I was coordinating the 27-person support team, training analysts to solve the hard problems.',
@@ -71,7 +71,7 @@ export function getContent(lang: Lang) {
     { name: 'Buenos Aires', cap: 'ARGENTINA, 2017', img: '/img/photos/buenos-aires.jpg', alt: en ? 'The Floralis Genérica steel flower sculpture' : 'A escultura de aço Floralis Genérica' },
     { name: 'Marina Bay', cap: en ? 'SINGAPORE, 2017' : 'SINGAPURA, 2017', img: '/img/photos/singapore.jpg', alt: en ? 'Singapore skyline on a rainy day, seen from Marina Bay' : 'O skyline de Singapura num dia de chuva, visto de Marina Bay' },
     { name: 'Phi Phi', cap: en ? 'THAILAND, 2017' : 'TAILÂNDIA, 2017', img: '/img/photos/phi-phi.jpg', alt: en ? 'The flower-covered bow of a longtail boat in a turquoise lagoon' : 'A proa enfeitada de flores de um barco long-tail numa lagoa turquesa' },
-    { name: en ? 'Thailand' : 'Tailândia', cap: en ? 'THAILAND, 2017' : 'TAILÂNDIA, 2017', img: '/img/photos/thailand.jpg', alt: en ? 'Selfie of Rafael in a life jacket between limestone cliffs' : 'Selfie de Rafael de colete salva-vidas entre paredões de calcário' }
+    { name: 'Ko Rang Nok', cap: en ? 'THAILAND, 2017' : 'TAILÂNDIA, 2017', img: '/img/photos/thailand.jpg', alt: en ? 'Selfie of Rafael in a life jacket between the limestone cliffs of Ko Rang Nok' : 'Selfie de Rafael de colete salva-vidas entre os paredões de calcário de Ko Rang Nok' }
   ];
   const edu = [
     { title: T.eduDS, logo: '/img/logos/furb.png', when: 'FURB, BLUMENAU, 2019 – 2022' },
