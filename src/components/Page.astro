@@ -54,9 +54,9 @@ const description = t.title;
 </div>
 </div>
 <figure style="flex: 0 1 380px; margin: 0 auto; position: relative; background: #FFFFFF; padding: 14px 14px 46px; box-shadow: 0 2px 4px #0002, 0 12px 28px #1E3A5F1F; transform: rotate(2deg)">
-<img src="/img/portrait.jpg" alt="Rafael in Chile, 2025, printed in dark blue ink" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover">
+<img src="/img/portrait.jpg" alt="Rafael in Chile, 2024, printed in dark blue ink" width="352" height="352" fetchpriority="high" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover">
 <img src="/img/tape.png" alt="" aria-hidden="true" style="position: absolute; top: -17px; left: 50%; width: 124px; height: auto; margin-left: -62px; transform: rotate(-3deg); filter: drop-shadow(0 1px 1px #0002); pointer-events: none">
-<figcaption style="position: absolute; left: 14px; right: 14px; bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A4740">CHILE, 2025</figcaption>
+<figcaption style="position: absolute; left: 14px; right: 14px; bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A4740">CHILE, 2024</figcaption>
 </figure>
 </section>
 
@@ -67,7 +67,7 @@ const description = t.title;
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-weight: 400; font-size: 42px">{t.nWork}</h2></div>
 {work.map((job) => (<>
 <article style="display: flex; gap: 22px; align-items: flex-start; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
-<img src={job.logo} alt={`${job.org} logo`} style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px">
+<img src={job.logo} alt={`${job.org} logo`} width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
 {job.single && (<><div><div style="font-size: 24px; line-height: 1.25">{job.role}</div><div style="color: #1E3A5F; font-weight: 500">{job.org}</div></div></>)}
@@ -91,7 +91,7 @@ const description = t.title;
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-weight: 400; font-size: 42px">{t.nEdu}</h2></div>
 {edu.map((e) => (<>
 <div style="display: flex; gap: 22px; align-items: center; padding: 22px 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
-<div style="width: 52px; height: 52px; flex: 0 0 52px; border-radius: 10px; border: 1.5px solid #1E3A5F; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #1E3A5F">F</div>
+<img src={e.logo} alt="FURB logo" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px; border: 1px solid #1E3A5F1F">
 <div><div style="font-size: 21px">{e.title}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{e.when}</div></div>
 </div>
 </>))}
@@ -111,7 +111,7 @@ const description = t.title;
 <a href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <div style="flex: 1 1 320px; min-width: 0; max-width: 440px; border: 1px solid #1E3A5F2A; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px #1E3A5F1A">
 <div style="height: 24px; background: #EEEEE9; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF5F57; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FEBC2E; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #28C840; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #4A4740">corujinha.app</span></div>
-<img src="/img/corujinha-shot.jpg" alt="The corujinha.app home page" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
+<img src="/img/corujinha-shot.jpg" alt="The corujinha.app home page" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
 </div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/img/corujinha-logo.svg" alt="Corujinha logo" style="width: 40px; height: 40px"><span style="font-size: 26px">Corujinha</span></div>
@@ -134,10 +134,9 @@ const description = t.title;
 </div>
 <div class="row" id="photos-row" style="display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 12px 36px; margin: 0 -12px">
 {photos.map((ph) => (<>
-<figure class="pol" style="flex: 0 0 232px; scroll-snap-align: start; margin: 0; position: relative; background: #FFFFFF; padding: 12px 12px 14px; box-sizing: border-box; box-shadow: 0 2px 4px #0002, 0 10px 22px #1E3A5F1F">
+<figure class="pol" style="flex: 0 0 264px; scroll-snap-align: start; margin: 0; position: relative; background: #FFFFFF; padding: 12px 12px 14px; box-sizing: border-box; box-shadow: 0 2px 4px #0002, 0 10px 22px #1E3A5F1F">
 <img src="/img/tape.png" alt="" aria-hidden="true" style="position: absolute; top: -15px; left: 50%; width: 104px; height: auto; margin-left: -52px; transform: rotate(-3deg); filter: drop-shadow(0 1px 1px #0002); pointer-events: none">
-{ph.has && (<><img src={ph.img} alt={ph.name} style="display: block; width: 208px; height: 208px; object-fit: cover"></>)}
-{ph.none && (<><div style="width: 208px; height: 208px; background: url(/img/topo.png) 0 0/256px, #E8ECF1; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #1E3A5F99">{t.photoSoon}</div></>)}
+<img src={ph.img} alt={ph.alt} width="240" height="240" loading="lazy" decoding="async" style="display: block; width: 240px; height: 240px; object-fit: cover">
 <figcaption style="padding-top: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; line-height: 1.25">{ph.name}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A4740">{ph.cap}</span></figcaption>
 </figure>
 </>))}
@@ -157,13 +156,7 @@ const description = t.title;
 <div class="row" id="books-row" style="display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px">
 {books.map((b) => (<>
 <div style="flex: 0 0 136px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px">
-{b.img && (<><img src={b.img} alt={b.title} style="width: 136px; height: 204px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 2px #0002, 5px 6px 0 -1px #1E3A5F1F"></>)}
-{b.noImg && (<>
-<div style="width: 136px; height: 204px; box-sizing: border-box; border-radius: 2px; background: #1E3A5F; color: #FAFAF7; padding: 18px 12px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 2px #0002, 5px 6px 0 -1px #1E3A5F33">
-<span style="font-size: 18px; line-height: 1.2">{b.title}</span>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase">{b.author}</span>
-</div>
-</>)}
+<img src={b.img} alt={`Cover of ${b.title}`} width="136" height="204" loading="lazy" decoding="async" style="width: 136px; height: 204px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 2px #0002, 5px 6px 0 -1px #1E3A5F1F">
 <div style="font-size: 15px; line-height: 1.3"><i>{b.title}</i><br><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 11px">{b.author}</span></div>
 </div>
 </>))}
@@ -251,8 +244,8 @@ const description = t.title;
     btn.addEventListener('click', () => {
       const row = document.getElementById(btn.dataset.scroll!);
       if (!row) return;
-      const step = btn.dataset.scroll === 'photos-row' ? 520 : 474;
-      row.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: 'smooth' });
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollBy({ left: Number(btn.dataset.dir) * row.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
 </script>
