@@ -94,25 +94,50 @@ export function getContent(lang: Lang) {
     { title: 'I Know What You Did Last Quarter', date: 'Aug 2026', url: 'https://underfit.substack.com/p/i-know-what-you-did-last-quarter' },
     { title: 'Diving into messy markets', date: 'Aug 2026', url: 'https://underfit.substack.com/p/diving-into-messy-markets' }
   ];
-  const B = [
-    ['The Humble Investor','Daniel Rasmussen','/img/books/humble-investor.jpg'],['A arte de gastar dinheiro','Morgan Housel','/img/books/arte-gastar.jpg'],['Psicologia Financeira','Morgan Housel','/img/books/psicologia-financeira.jpg'],
-    ['Epaminondas, o gato explicador','Clóvis de Barros Filho','/img/books/epaminondas.jpg'],['O cão dos Baskerville','Arthur Conan Doyle','/img/books/baskerville.jpg'],['Contra um mundo melhor','Luiz Felipe Pondé','/img/books/contra-mundo.jpg'],
-    ['Originais','Adam Grant','/img/books/originais.jpg'],['12 Regras para a vida','Jordan Peterson','/img/books/12-regras.jpg'],['Bora Vender','Alfredo Soares','/img/books/bora-vender.jpg'],
-    ['O velho e o mar','Ernest Hemingway','/img/books/velho-mar.jpg'],['Ninguém é fodido por acaso','Ricardo Bellino','/img/books/ninguem-fodido.jpg'],['O que se vê e o que não se vê','Frédéric Bastiat','/img/books/o-que-se-ve.jpg'],
-    ['Buracos Negros','Stephen Hawking','/img/books/buracos-negros.jpg'],['Como mentir com estatística','Darrell Huff','/img/books/mentir-estatistica.jpg'],['Pense Simples','Gustavo Caetano','/img/books/pense-simples.jpg'],
-    ['As Seis Lições','Ludwig von Mises','/img/books/seis-licoes.jpg'],['Arrume a sua cama','William H. McRaven','/img/books/arrume-cama.jpg'],['Como convencer alguém em 90 segundos','Nicholas Boothman','/img/books/convencer-90s.jpg'],
-    ['Trading in the Zone','Mark Douglas','/img/books/trading-zone.jpg'],['Ponto de Inflexão','Flávio Augusto da Silva','/img/books/ponto-inflexao.jpg'],['Fahrenheit 451','Ray Bradbury','/img/books/fahrenheit-451.jpg'],
-    ['Mais rápido e melhor','Charles Duhigg','/img/books/mais-rapido.jpg'],['Fora de série','Malcolm Gladwell','/img/books/fora-de-serie.jpg'],['Pai rico, pai pobre','Robert Kiyosaki','/img/books/pai-rico.jpg'],
-    ['O Poder do Hábito','Charles Duhigg','/img/books/poder-do-habito.jpg'],['As armas da persuasão','Robert B. Cialdini','/img/books/armas-persuasao.jpg'],['Os mitos do dinheiro','Gabriel Torres','/img/books/mitos-dinheiro.jpg'],
-    ['Geração de Valor 3','Flávio Augusto da Silva','/img/books/geracao-valor-3.jpg'],['Sonho Grande','Cristiane Correa','/img/books/sonho-grande.jpg'],['Aforismos','Oscar Wilde','/img/books/aforismos.jpg'],
-    ['A Revolução dos Bichos','George Orwell','/img/books/revolucao-bichos.jpg'],['Os segredos dos casais inteligentes','Gustavo Cerbasi','/img/books/casais.jpg'],['Mentes Milionárias','Hausner, Aubele, Freeman','/img/books/mentes-milionarias.jpg'],
-    ['A menina do vale 2','Bel Pesce','/img/books/menina-vale-2.jpg'],['A menina do vale','Bel Pesce','/img/books/menina-vale.jpg'],['Geração de Valor 2','Flávio Augusto da Silva','/img/books/geracao-valor-2.jpg'],
-    ['Geração de Valor','Flávio Augusto da Silva','/img/books/geracao-valor.jpg'],['Bitcoin, a moeda na era digital','Fernando Ulrich','/img/books/bitcoin.jpg']
+  // Newest first. audio marks books Rafael listened to as audiobooks.
+  const books: { title: string; author: string; img: string; year: number; audio?: boolean }[] = [
+    { title: 'The Humble Investor', author: 'Daniel Rasmussen', img: '/img/books/humble-investor.jpg', year: 2026 },
+    { title: 'A arte de gastar dinheiro', author: 'Morgan Housel', img: '/img/books/arte-gastar.jpg', year: 2025 },
+    { title: 'Psicologia Financeira', author: 'Morgan Housel', img: '/img/books/psicologia-financeira.jpg', year: 2025 },
+    { title: 'Epaminondas, o gato explicador', author: 'Clóvis de Barros Filho', img: '/img/books/epaminondas.jpg', year: 2024 },
+    { title: 'O cão dos Baskerville', author: 'Arthur Conan Doyle', img: '/img/books/baskerville.jpg', year: 2023 },
+    { title: 'Contra um mundo melhor', author: 'Luiz Felipe Pondé', img: '/img/books/contra-mundo.jpg', year: 2023 },
+    { title: 'Originais', author: 'Adam Grant', img: '/img/books/originais.jpg', year: 2023 },
+    { title: '12 Regras para a vida', author: 'Jordan Peterson', img: '/img/books/12-regras.jpg', year: 2021 },
+    { title: 'Bora Vender', author: 'Alfredo Soares', img: '/img/books/bora-vender.jpg', year: 2021 },
+    { title: 'O velho e o mar', author: 'Ernest Hemingway', img: '/img/books/velho-mar.jpg', year: 2020 },
+    { title: 'Ninguém é fodido por acaso', author: 'Ricardo Bellino', img: '/img/books/ninguem-fodido.jpg', year: 2020 },
+    { title: 'O que se vê e o que não se vê', author: 'Frédéric Bastiat', img: '/img/books/o-que-se-ve.jpg', year: 2020 },
+    { title: 'Buracos Negros', author: 'Stephen Hawking', img: '/img/books/buracos-negros.jpg', year: 2020 },
+    { title: 'Como mentir com estatística', author: 'Darrell Huff', img: '/img/books/mentir-estatistica.jpg', year: 2020 },
+    { title: 'Pense Simples', author: 'Gustavo Caetano', img: '/img/books/pense-simples.jpg', year: 2020 },
+    { title: 'As Seis Lições', author: 'Ludwig von Mises', img: '/img/books/seis-licoes.jpg', year: 2020 },
+    { title: 'Arrume a sua cama', author: 'William H. McRaven', img: '/img/books/arrume-cama.jpg', year: 2020 },
+    { title: 'Como convencer alguém em 90 segundos', author: 'Nicholas Boothman', img: '/img/books/convencer-90s.jpg', year: 2020 },
+    { title: 'Trading in the Zone', author: 'Mark Douglas', img: '/img/books/trading-zone.jpg', year: 2019, audio: true },
+    { title: 'Ponto de Inflexão', author: 'Flávio Augusto da Silva', img: '/img/books/ponto-inflexao.jpg', year: 2019 },
+    { title: 'Fahrenheit 451', author: 'Ray Bradbury', img: '/img/books/fahrenheit-451.jpg', year: 2019 },
+    { title: 'Mais rápido e melhor', author: 'Charles Duhigg', img: '/img/books/mais-rapido.jpg', year: 2018 },
+    { title: 'Fora de série', author: 'Malcolm Gladwell', img: '/img/books/fora-de-serie.jpg', year: 2018 },
+    { title: 'Pai rico, pai pobre', author: 'Robert Kiyosaki', img: '/img/books/pai-rico.jpg', year: 2018, audio: true },
+    { title: 'O Poder do Hábito', author: 'Charles Duhigg', img: '/img/books/poder-do-habito.jpg', year: 2017 },
+    { title: 'As armas da persuasão', author: 'Robert B. Cialdini', img: '/img/books/armas-persuasao.jpg', year: 2016 },
+    { title: 'Os mitos do dinheiro', author: 'Gabriel Torres', img: '/img/books/mitos-dinheiro.jpg', year: 2016 },
+    { title: 'Geração de Valor 3', author: 'Flávio Augusto da Silva', img: '/img/books/geracao-valor-3.jpg', year: 2016 },
+    { title: 'Sonho Grande', author: 'Cristiane Correa', img: '/img/books/sonho-grande.jpg', year: 2016 },
+    { title: 'Aforismos', author: 'Oscar Wilde', img: '/img/books/aforismos.jpg', year: 2015 },
+    { title: 'A Revolução dos Bichos', author: 'George Orwell', img: '/img/books/revolucao-bichos.jpg', year: 2015 },
+    { title: 'Os segredos dos casais inteligentes', author: 'Gustavo Cerbasi', img: '/img/books/casais.jpg', year: 2015 },
+    { title: 'Mentes Milionárias', author: 'Hausner, Aubele, Freeman', img: '/img/books/mentes-milionarias.jpg', year: 2015 },
+    { title: 'A menina do vale 2', author: 'Bel Pesce', img: '/img/books/menina-vale-2.jpg', year: 2015 },
+    { title: 'A menina do vale', author: 'Bel Pesce', img: '/img/books/menina-vale.jpg', year: 2015 },
+    { title: 'Geração de Valor 2', author: 'Flávio Augusto da Silva', img: '/img/books/geracao-valor-2.jpg', year: 2015 },
+    { title: 'Geração de Valor', author: 'Flávio Augusto da Silva', img: '/img/books/geracao-valor.jpg', year: 2014 },
+    { title: 'Bitcoin, a moeda na era digital', author: 'Fernando Ulrich', img: '/img/books/bitcoin.jpg', year: 2014 }
   ];
-  const B2 = B as [string, string, string][];
   return {
     t: T, bio, edu, photos, helps, underfit,
     work: work.map((j: any) => ({ ...j, single: !j.steps, multi: !!j.steps, steps: j.steps || [] })),
-    books: B2.map(([title, author, img]) => ({ title, author, img: img! })),
+    books: books.map((b) => ({ ...b, when: b.audio ? `${b.year} · ${en ? 'audiobook' : 'audiolivro'}` : String(b.year) })),
   };
 }
