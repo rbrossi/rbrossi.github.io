@@ -31,30 +31,35 @@ const description = t.title;
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="paper" style="color: #141414; font-family: Newsreader, Georgia, serif; font-size: 18px; line-height: 1.6">
 
 <div class="hero">
-<header id="top" style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap">
-<div role="group" aria-label="Language" style="display: flex; gap: 2px; border: 1px solid #1E3A5F; border-radius: 999px; padding: 3px; font-family: 'IBM Plex Mono', monospace">
-<a href="/" hreflang="en" lang="en" aria-current={en ? "true" : undefined} style={pill(en)}>EN</a>
-<a href="/pt/" hreflang="pt-BR" lang="pt-BR" aria-current={!en ? "true" : undefined} style={pill(!en)}>PT</a>
-</div>
+<header class="mast" id="top">
+<div class="mast-top"><span>{t.since}</span><nav aria-label="Language" class="lang"><a href="/" hreflang="en" lang="en" aria-current={en ? "true" : undefined}>EN</a><span aria-hidden="true">/</span><a href="/pt/" hreflang="pt-BR" lang="pt-BR" aria-current={!en ? "true" : undefined}>PT</a></nav></div>
+<h1 class="mast-name">Rafael B. Rossi</h1>
+<div class="dateline"><span>{t.motto}</span></div>
 </header>
-
-<section style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; display: flex; gap: 56px; align-items: center; flex-wrap: wrap">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(40px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.015em">{t.hi}</h1>
-<p style="margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; max-width: 30em; text-wrap: pretty">{t.title}</p>
-<div style="display: flex; gap: 20px; align-items: center">
-<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" aria-label="LinkedIn" title="LinkedIn" style="display: flex; color: #1E3A5F"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a>
-<a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" aria-label="Substack" title="Substack" style="display: flex; color: #1E3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"></path></svg></a>
-<a target="_blank" rel="noopener" href="https://github.com/rbrossi" aria-label="GitHub" title="GitHub" style="display: flex; color: #1E3A5F"><svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
-</div>
-</div>
+<section class="front">
+<article class="lead">
+<h2 class="lead-h">{t.leadH}</h2>
+<p class="deck">{t.deck}</p>
+<p class="lead-p">{t.leadP}</p>
+<p class="lead-find">{t.find1} <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/">LinkedIn</a>, <a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi">Substack</a> {t.and} <a target="_blank" rel="noopener" href="https://github.com/rbrossi">GitHub</a>.</p>
+</article>
+<figure class="lead-fig">
 <img src="/img/collage.webp" alt={en ? 'Collage portrait of Rafael: a sepia photo on torn navy and blue paper, with graph paper, tape and a stock chart clipping' : 'Retrato em colagem de Rafael: uma foto sépia sobre papel rasgado azul-marinho e azul, com papel quadriculado, fita adesiva e um recorte de gráfico de ações'} width="720" height="925" fetchpriority="high" class="collage">
+<figcaption>{t.cap}</figcaption>
+</figure>
+<aside class="inside">
+<div class="inside-h">{t.inside}</div>
+<ol>
+{[['work', t.nWork], ['education', t.nEdu], ['about', t.nAbout], ['projects', t.nProjects], ['photos', t.nPhotos], ['books', t.nBooksShort], ['consulting', t.nConsult], ['writing', t.nWriting]].map(([id, label], i) => (<li><a href={'#' + id}><span>{label}</span><i aria-hidden="true"></i><b>{i + 2}</b></a></li>))}
+</ol>
+<div class="latest"><div class="inside-h">{t.latest}</div><a target="_blank" rel="noopener" href={underfit[0].url}>{underfit[0].title}</a></div>
+</aside>
 </section>
 </div>
 
@@ -68,10 +73,10 @@ const description = t.title;
 <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
 {job.single && (<><div><div style="font-size: 24px; line-height: 1.25">{job.role}</div><div style="color: #1E3A5F; font-weight: 500">{job.org}</div></div></>)}
 {job.multi && (<><div style="font-size: 24px; line-height: 1.25; color: #1E3A5F">{job.org}</div></>)}
-<div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em; text-align: right">{job.when}<br>{job.place}</div>
+<div style="font-family: var(--lab); color: #4A4740; font-size: 12px; letter-spacing: 0.06em; text-align: right">{job.when}<br>{job.place}</div>
 </div>
 {job.multi && (<><div style="display: flex; flex-direction: column; border-left: 2px solid #1E3A5F33; padding-left: 16px; gap: 6px">
-{job.steps.map((sp) => (<><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><div style="font-size: 19px">{sp.role}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{sp.when}</div></div></>))}
+{job.steps.map((sp) => (<><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><div style="font-size: 19px">{sp.role}</div><div style="font-family: var(--lab); color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{sp.when}</div></div></>))}
 </div></>)}
 <ul style="margin: 0; padding-left: 18px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
 {job.desc.map((d) => (<><li>{d}</li></>))}
@@ -88,7 +93,7 @@ const description = t.title;
 {edu.map((e) => (<>
 <div style="display: flex; gap: 22px; align-items: center; padding: 22px 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <img src={e.logo} alt="FURB logo" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px; border: 1px solid #1E3A5F1F">
-<div><div style="font-size: 21px">{e.title}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{e.when}</div></div>
+<div><div style="font-size: 21px">{e.title}</div><div style="font-family: var(--lab); color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{e.when}</div></div>
 </div>
 </>))}
 </section>
@@ -106,14 +111,14 @@ const description = t.title;
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nProjects}</h2></div>
 <a target="_blank" rel="noopener" href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <div style="flex: 1 1 320px; min-width: 0; max-width: 440px; border: 1px solid #1E3A5F2A; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px #1E3A5F1A">
-<div style="height: 24px; background: #EEEEE9; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF5F57; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FEBC2E; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #28C840; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #4A4740">corujinha.app</span></div>
+<div style="height: 24px; background: #EEEEE9; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF5F57; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FEBC2E; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #28C840; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="margin-left: 8px; font-family: var(--lab); font-size: 10px; color: #4A4740">corujinha.app</span></div>
 <img src="/img/corujinha-shot.jpg" alt="The corujinha.app home page" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
 </div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/img/corujinha-logo.svg" alt="Corujinha logo" style="width: 40px; height: 40px"><span style="font-size: 26px">Corujinha</span></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.coruj}</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">OpenAI</span></div>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F; letter-spacing: 0.06em">CORUJINHA.APP ↗</span>
+<span style="font-family: var(--lab); font-size: 13px; color: #1E3A5F; letter-spacing: 0.06em">CORUJINHA.APP ↗</span>
 </div>
 </a>
 </section>
@@ -133,7 +138,7 @@ const description = t.title;
 <figure class="pol" style="flex: 0 0 264px; scroll-snap-align: start; margin: 0; position: relative; background: #FBF7EE; padding: 12px 12px 14px; box-sizing: border-box; box-shadow: 0 2px 4px #0002, 0 10px 22px #1E3A5F1F">
 <img src="/img/tape.png" alt="" aria-hidden="true" style="position: absolute; top: -15px; left: 50%; width: 104px; height: auto; margin-left: -52px; transform: rotate(-3deg); filter: drop-shadow(0 1px 1px #0002); pointer-events: none">
 <img src={ph.img} alt={ph.alt} width="240" height="240" loading="lazy" decoding="async" style="display: block; width: 240px; height: 240px; object-fit: cover">
-<figcaption style="padding-top: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; line-height: 1.25">{ph.name}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A4740">{ph.cap}</span></figcaption>
+<figcaption style="padding-top: 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; line-height: 1.25">{ph.name}</span><span style="font-family: var(--lab); font-size: 11px; letter-spacing: 0.08em; color: #4A4740">{ph.cap}</span></figcaption>
 </figure>
 </>))}
 </div>
@@ -153,7 +158,7 @@ const description = t.title;
 {books.map((b) => (<>
 <div style="flex: 0 0 136px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px">
 <img src={b.img} alt={`Cover of ${b.title}`} width="136" height="204" loading="lazy" decoding="async" style="width: 136px; height: 204px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 2px #0002, 5px 6px 0 -1px #1E3A5F1F">
-<div style="font-size: 15px; line-height: 1.3"><i>{b.title}</i><br><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 11px">{b.author}</span><br><span style="font-family: 'IBM Plex Mono', monospace; color: #1E3A5F; font-size: 11px; letter-spacing: 0.06em">{b.when}</span></div>
+<div style="font-size: 15px; line-height: 1.3"><i>{b.title}</i><br><span style="font-family: var(--lab); color: #4A4740; font-size: 11px">{b.author}</span><br><span style="font-family: var(--lab); color: #1E3A5F; font-size: 11px; letter-spacing: 0.06em">{b.when}</span></div>
 </div>
 </>))}
 </div>
@@ -164,7 +169,7 @@ const description = t.title;
 <section id="consulting" style="display: flex; flex-direction: column; gap: 20px">
 <h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nConsult}</h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A4740">{t.helpLabel}</div>
+<div style="font-family: var(--lab); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A4740">{t.helpLabel}</div>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #1E3A5F">
 {helps.map((h) => (<>
 <div style="display: flex; gap: 8px 32px; flex-wrap: wrap; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #1E3A5F33"><div style="flex: 0 0 250px; font-size: 19px; line-height: 1.3; color: #1E3A5F">{h.title}</div><div style="flex: 1 1 320px; font-size: 16px; line-height: 1.5; color: #4A4740">{h.text}</div></div>
@@ -178,8 +183,8 @@ const description = t.title;
 <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px"><span class="chip">15 min</span><span class="chip">{t.free}</span><span class="chip">{t.consultTag2}</span></div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
-<button type="button" data-cal-link="rafael-rossi-lbctov/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' style="border: 1.5px solid #1E3A5F; border-radius: 999px; background: #FFFFFF; color: #1E3A5F; padding: 13px 26px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{t.introCta}</button>
-<div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a class="ln" target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
+<button type="button" data-cal-link="rafael-rossi-lbctov/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' style="border: 1.5px solid #1E3A5F; border-radius: 999px; background: #FFFFFF; color: #1E3A5F; padding: 13px 26px; font-family: var(--lab); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{t.introCta}</button>
+<div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
 </div>
 </div>
 <div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
@@ -189,7 +194,7 @@ const description = t.title;
 <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px"><span class="chip">{t.consultTag1}</span><span class="chip">{t.consultTag2}</span></div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
-<button type="button" data-cal-link="rafael-rossi-lbctov/consulting-session" data-cal-namespace="consulting-session" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' style="border: 0; border-radius: 999px; background: #1E3A5F; color: #FAFAF7; padding: 14px 26px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 1px 2px #0000002E, 0 6px 14px #1E3A5F33">{t.consultCta}</button>
+<button type="button" data-cal-link="rafael-rossi-lbctov/consulting-session" data-cal-namespace="consulting-session" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' style="border: 0; border-radius: 999px; background: #1E3A5F; color: #FAFAF7; padding: 14px 26px; font-family: var(--lab); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 1px 2px #0000002E, 0 6px 14px #1E3A5F33">{t.consultCta}</button>
 </div>
 </div>
 </section>
@@ -200,15 +205,15 @@ const description = t.title;
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nWriting}</h2></div>
 <div style="display: flex; gap: 40px; flex-wrap: wrap">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 4px">
-<div style="margin-bottom: 8px"><a class="ln" target="_blank" rel="noopener" href="https://underfit.substack.com/" style="font-size: 26px">Underfit</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.underfit}</div></div>
+<div style="margin-bottom: 8px"><a target="_blank" rel="noopener" href="https://underfit.substack.com/" style="font-size: 26px">Underfit</a><div style="font-family: var(--lab); color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.underfit}</div></div>
 {underfit.map((post) => (<>
-<a target="_blank" rel="noopener" href={post.url} style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>{post.title}</span><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; white-space: nowrap">{post.date}</span></a>
+<a target="_blank" rel="noopener" href={post.url} style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>{post.title}</span><span style="font-family: var(--lab); color: #4A4740; font-size: 12px; white-space: nowrap">{post.date}</span></a>
 </>))}
 </div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<div style="margin-bottom: 8px"><a class="ln" target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/" style="font-size: 26px">{t.personalName}</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.personal}</div></div>
-<a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/p/sugestocracia-e-o-profissionalismo" style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>Sugestocracia e o profissionalismo de palco</span><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; white-space: nowrap">Nov 2026</span></a>
-<a class="ln" target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" style="margin-top: 12px; align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F">{t.allSubstack} ↗</a>
+<div style="margin-bottom: 8px"><a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/" style="font-size: 26px">{t.personalName}</a><div style="font-family: var(--lab); color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.personal}</div></div>
+<a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/p/sugestocracia-e-o-profissionalismo" style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>Sugestocracia e o profissionalismo de palco</span><span style="font-family: var(--lab); color: #4A4740; font-size: 12px; white-space: nowrap">Nov 2026</span></a>
+<a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" style="margin-top: 12px; align-self: flex-start; font-family: var(--lab); font-size: 13px; color: #1E3A5F">{t.allSubstack} ↗</a>
 </div>
 </div>
 </section>
@@ -218,15 +223,15 @@ const description = t.title;
 <div style="max-width: 1160px; margin: 0 auto; padding: 112px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
 <div style="display: flex; gap: 56px; flex-wrap: wrap; justify-content: space-between; align-items: flex-start">
 <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px">
-<blockquote style="margin: 0; display: flex; flex-direction: column; gap: 16px"><div style="font-size: clamp(30px, 3.4vw, 42px); line-height: 1.18; max-width: 560px; text-wrap: balance">“{t.footHead}”</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65">— Ludwig von Mises</div></blockquote>
+<blockquote style="margin: 0; display: flex; flex-direction: column; gap: 16px"><div style="font-size: clamp(30px, 3.4vw, 42px); line-height: 1.18; max-width: 560px; text-wrap: balance">“{t.footHead}”</div><div style="font-family: var(--lab); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65">— Ludwig von Mises</div></blockquote>
 </div>
 <div style="display: flex; gap: 56px; flex-wrap: wrap; font-size: 18px; line-height: 1.9">
-<div style="display: flex; flex-direction: column"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.fElsewhere}</div><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/">LinkedIn</a><a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi">Substack</a><a target="_blank" rel="noopener" href="https://github.com/rbrossi">GitHub</a></div>
-<div style="display: flex; flex-direction: column"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.nWriting}</div><a target="_blank" rel="noopener" href="https://underfit.substack.com/">Underfit</a><a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/">{t.personalName}</a></div>
-<div style="display: flex; flex-direction: column"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.nProjects}</div><a target="_blank" rel="noopener" href="https://corujinha.app">Corujinha</a></div>
+<div style="display: flex; flex-direction: column"><div style="font-family: var(--lab); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.fElsewhere}</div><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/">LinkedIn</a><a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi">Substack</a><a target="_blank" rel="noopener" href="https://github.com/rbrossi">GitHub</a></div>
+<div style="display: flex; flex-direction: column"><div style="font-family: var(--lab); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.nWriting}</div><a target="_blank" rel="noopener" href="https://underfit.substack.com/">Underfit</a><a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/">{t.personalName}</a></div>
+<div style="display: flex; flex-direction: column"><div style="font-family: var(--lab); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px">{t.nProjects}</div><a target="_blank" rel="noopener" href="https://corujinha.app">Corujinha</a></div>
 </div>
 </div>
-<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid #FAFAF733; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em">
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid #FAFAF733; font-family: var(--lab); font-size: 12px; letter-spacing: 0.08em">
 <span style="opacity: 0.65">© 2026 RAFAEL B. ROSSI</span>
 </div>
 </div>
