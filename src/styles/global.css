@@ -5,7 +5,7 @@ body{margin:0;background:#FAFAF7}
 .sheet{-webkit-mask:url(/img/edge.png) 0 0/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 27px) no-repeat;mask:url(/img/edge.png) 0 0/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 27px) no-repeat}
 .s-paper{background:url(/img/grain.png) 0 0/256px,#FFFEFB}
 .s-white{background:url(/img/grain.png) 0 0/256px,#FFFFFF}
-.s-topo{background:url(/img/topo.png) 0 0/512px,url(/img/grain.png) 0 0/256px,#F2F2EE}
+.s-chart{background:url(/img/halftone.svg) 50% 100%/2400px 560px no-repeat,url(/img/grain.png) 0 0/256px,#F2F2EE}
 .s-base{background:url(/img/grain.png) 0 0/256px,#FAFAF7}
 .wrap{max-width:900px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
 a{color:#141414;text-decoration:underline;text-decoration-color:#1E3A5F80;text-decoration-thickness:1px;text-underline-offset:5px}
