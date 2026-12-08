@@ -37,8 +37,7 @@ const description = t.title;
 <div class="paper" style="color: #141414; font-family: Newsreader, Georgia, serif; font-size: 18px; line-height: 1.6">
 
 <div class="hero">
-<header id="top" style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
-<div style="font-size: 22px; font-weight: 500">Rafael B. Rossi</div>
+<header id="top" style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap">
 <div role="group" aria-label="Language" style="display: flex; gap: 2px; border: 1px solid #1E3A5F; border-radius: 999px; padding: 3px; font-family: 'IBM Plex Mono', monospace">
 <a href="/" hreflang="en" lang="en" aria-current={en ? "true" : undefined} style={pill(en)}>EN</a>
 <a href="/pt/" hreflang="pt-BR" lang="pt-BR" aria-current={!en ? "true" : undefined} style={pill(!en)}>PT</a>
@@ -47,7 +46,8 @@ const description = t.title;
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; display: flex; gap: 56px; align-items: center; flex-wrap: wrap">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -0.005em; text-wrap: pretty">{t.title}</h1>
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em"><span class="hl hl-o">{t.hi}</span></h1>
+<p style="margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; max-width: 30em; text-wrap: pretty">{t.title}</p>
 <div style="display: flex; gap: 20px; align-items: center">
 <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" aria-label="LinkedIn" title="LinkedIn" style="display: flex; color: #1E3A5F"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a>
 <a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" aria-label="Substack" title="Substack" style="display: flex; color: #1E3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"></path></svg></a>
@@ -62,7 +62,7 @@ const description = t.title;
 <section id="work" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-weight: 400; font-size: 42px"><span class="hl hl-o">{t.nWork}</span></h2></div>
 {work.map((job) => (<>
-<article style="display: flex; gap: 22px; align-items: flex-start; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<article style="display: flex; gap: 22px; align-items: flex-start; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <img src={job.logo} alt={`${job.org} logo`} width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px">
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
@@ -86,7 +86,7 @@ const description = t.title;
 <section id="education" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-weight: 400; font-size: 42px"><span class="hl hl-b">{t.nEdu}</span></h2></div>
 {edu.map((e) => (<>
-<div style="display: flex; gap: 22px; align-items: center; padding: 22px 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div style="display: flex; gap: 22px; align-items: center; padding: 22px 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <img src={e.logo} alt="FURB logo" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px; border: 1px solid #1E3A5F1F">
 <div><div style="font-size: 21px">{e.title}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{e.when}</div></div>
 </div>
@@ -104,7 +104,7 @@ const description = t.title;
 
 <section id="projects" style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; align-items: baseline; gap: 16px"><h2 style="margin: 0; font-weight: 400; font-size: 42px"><span class="hl hl-b">{t.nProjects}</span></h2></div>
-<a target="_blank" rel="noopener" href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<a target="_blank" rel="noopener" href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <div style="flex: 1 1 320px; min-width: 0; max-width: 440px; border: 1px solid #1E3A5F2A; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px #1E3A5F1A">
 <div style="height: 24px; background: #EEEEE9; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF5F57; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FEBC2E; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #28C840; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #4A4740">corujinha.app</span></div>
 <img src="/img/corujinha-shot.jpg" alt="The corujinha.app home page" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
@@ -171,7 +171,7 @@ const description = t.title;
 </>))}
 </div>
 </div>
-<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 24px; line-height: 1.25">{t.introTitle}</div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.introText}</p>
@@ -182,7 +182,7 @@ const description = t.title;
 <div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
 </div>
 </div>
-<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 6px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 24px; line-height: 1.25">{t.consultTitle}</div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.consultText}</p>
