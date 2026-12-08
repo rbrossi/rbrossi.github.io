@@ -5,7 +5,7 @@ export function getContent(lang: Lang) {
   const en = lang === 'en';
   const T = en ? {
     nWork: 'Work', nEdu: 'Education', nAbout: 'About', nProjects: 'Projects', nPhotos: 'Photos', nBooks: 'What I’ve been reading', nWriting: 'Writing',
-    hi: 'Hi, I’m Rafael.', title: 'I write code for investment research, read a lot, and sometimes write about markets. I started out in tech support in 2013 and have been learning on the job since.',
+    hi: 'Hi, I’m Rafael.', title: 'I work with data and code at JMR Investing. Outside work I read, write a little and build small projects.',
     eduCS: 'B.Sc. in Computer Science', eduDS: 'Specialization in Data Science',
     coruj: 'An AI English speaking coach for Brazilians. You talk, it talks back, and every mistake comes back explained in Portuguese.',
     photosIntro: 'Trips, cars and whatever else ends up on my camera roll.', 
@@ -14,7 +14,7 @@ export function getContent(lang: Lang) {
     nConsult: 'Let’s talk', helpLabel: 'What I can help with', consultTitle: 'One-hour session', consultText: 'If you’re stuck on something in investing, data or AI, we can spend an hour on it together. I’ll share what I’ve learned so far and send you a short written summary afterwards. Payment is made when you book.', consultTag1: '60 min', consultTag2: 'Video call', consultTag3: 'English or Portuguese', introTitle: 'Intro call', introText: 'Tell me what you’re working on and we’ll see whether I’m the right person to help. No commitment.', free: 'Free', introCta: 'Book intro call', consultCta: 'Book a session', consultAlt: 'or open the booking page',
   } : {
     nWork: 'Trajetória', nEdu: 'Formação', nAbout: 'Sobre', nProjects: 'Projetos', nPhotos: 'Fotos', nBooks: 'O que tenho lido', nWriting: 'Escrita',
-    hi: 'Oi, eu sou o Rafael.', title: 'Escrevo código para pesquisa de investimentos, leio bastante e, de vez em quando, escrevo sobre mercado. Comecei no suporte técnico em 2013 e venho aprendendo no caminho desde então.',
+    hi: 'Oi, eu sou o Rafael.', title: 'Trabalho com dados e código na JMR Investing. Fora do trabalho, leio, escrevo um pouco e faço pequenos projetos.',
     eduCS: 'Bacharelado em Ciência da Computação', eduDS: 'Especialização em Ciência de Dados',
     coruj: 'Um app para praticar inglês conversando por áudio com IA, feito para brasileiros. Você manda um áudio, recebe a resposta também em áudio, e cada erro vem corrigido com a explicação em português.',
     photosIntro: 'Viagens, carros e o que mais for parar no rolo da câmera.', 
