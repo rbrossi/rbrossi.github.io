@@ -29,6 +29,7 @@ h2{margin:0;font-weight:400;font-size:50px;line-height:1;letter-spacing:-.02em;c
 /* Work: a pencil timeline that starts at the first logo */
 .tl{position:relative;display:flex;flex-direction:column;gap:28px;padding-top:8px}
 .tl-line{position:absolute;left:14px;top:56px;width:24px;height:calc(100% - 96px)}
+.tl-end{position:absolute;left:16px;bottom:30px;width:20px;height:20px;overflow:visible}
 .job{position:relative;display:flex;gap:24px;align-items:flex-start}
 .job-logo{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px;margin-top:22px;box-shadow:0 0 0 6px #FFFEFB,0 2px 6px #1E3A5F2E}
 .job-card{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:14px;padding:26px 30px 28px}
@@ -38,6 +39,7 @@ h2{margin:0;font-weight:400;font-size:50px;line-height:1;letter-spacing:-.02em;c
 @media (max-width:640px){
 .hero-sheet{padding:36px 28px 40px;gap:36px}
 .tl-line{left:8px;top:46px}
+.tl-end{left:10px}
 .job{gap:14px}
 .job-logo{width:40px;height:40px;flex-basis:40px;margin-top:18px}
 .job-card{padding:22px 20px 24px}
