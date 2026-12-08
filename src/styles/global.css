@@ -45,6 +45,5 @@ h2{margin:0;font-weight:400;font-size:50px;line-height:1;letter-spacing:-.02em;c
 .job-card{padding:22px 20px 24px}
 h2{font-size:40px}
 }
-/* Carousels run to the right edge of the window, so the next card is cut by the window, not by a box edge */
-.row{margin-right:calc(50% - 50vw)!important;padding-right:calc(50vw - 50%)!important}
-.sheet{overflow-x:clip}
+/* Fade the carousel's right edge so a card cut by the scroll box has no hard edge */
+.row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
