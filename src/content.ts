@@ -16,7 +16,7 @@ export function getContent(lang: Lang) {
     nWork: 'Trajetória', nEdu: 'Formação', nAbout: 'Sobre', nProjects: 'Projetos', nPhotos: 'Fotos', nBooks: 'O que tenho lido', nWriting: 'Escrita',
     title: 'Construo sistemas de IA e quant para investimentos, hoje na JMR Investing.',
     eduCS: 'Bacharelado em Ciência da Computação', eduDS: 'Especialização em Ciência de Dados',
-    coruj: 'Um coach de conversação em inglês com IA, feito para brasileiros. Você fala, ele responde, e cada erro volta explicado em português.',
+    coruj: 'Um app para praticar inglês conversando por áudio com IA, feito para brasileiros. Você manda um áudio, recebe a resposta também em áudio, e cada erro vem corrigido com a explicação em português.',
     photosIntro: 'Viagens, carros e o que mais for parar no rolo da câmera.', 
     underfit: 'MONTANDO UMA CARTEIRA LONG-SHORT DE AÇÕES EM PÚBLICO', personalName: 'Pessoal', personal: 'ENSAIOS E OPINIÕES', allSubstack: 'Tudo no Substack',
     footHead: 'Ideias e somente ideias podem iluminar a escuridão.', fElsewhere: 'Por aí', orLinkedin: 'ou me chame no',
@@ -63,6 +63,7 @@ export function getContent(lang: Lang) {
     { name: en ? 'Lauterbrunnen Valley' : 'Vale de Lauterbrunnen', cap: en ? 'SWITZERLAND, 2025' : 'SUÍÇA, 2025', img: '/img/photos/lauterbrunnen.jpg', alt: en ? 'Snow-capped peaks above the Lauterbrunnen valley' : 'Picos nevados sobre o vale de Lauterbrunnen' },
     { name: 'Interlaken', cap: en ? 'SWITZERLAND, 2025' : 'SUÍÇA, 2025', img: '/img/photos/interlaken.jpg', alt: en ? 'Rafael walking past a pollarded tree, Alps in the background' : 'Rafael caminhando ao lado de uma árvore podada, com os Alpes ao fundo' },
     { name: en ? 'Pagani museum' : 'Museu da Pagani', cap: en ? 'ITALY, 2025' : 'ITÁLIA, 2025', img: '/img/photos/pagani.jpg', alt: en ? 'A red Pagani with its doors open at the Pagani museum' : 'Um Pagani vermelho de portas abertas no museu da Pagani' },
+    { name: en ? 'Ferrari museum' : 'Museu da Ferrari', cap: en ? 'ITALY, 2025' : 'ITÁLIA, 2025', img: '/img/photos/ferrari.jpg', alt: en ? 'A red Ferrari F40 on display at the Ferrari museum' : 'Uma Ferrari F40 vermelha em exposição no museu da Ferrari' },
     { name: 'Santiago', cap: 'CHILE, 2024', img: '/img/photos/santiago.jpg', alt: en ? 'Rafael looking over Santiago and the Andes from a tower window' : 'Rafael olhando Santiago e os Andes da janela de uma torre' },
     { name: 'Embalse El Yeso', cap: 'CHILE, 2024', img: '/img/photos/chile.jpg', alt: en ? 'Rafael smiling at the El Yeso reservoir, snowy mountains behind' : 'Rafael sorrindo no Embalse El Yeso, com montanhas nevadas ao fundo' },
     { name: 'Rio de Janeiro', cap: 'RIO DE JANEIRO, 2021', img: '/img/photos/rio.jpg', alt: en ? 'Selfie of Rafael and his wife with Sugarloaf Mountain behind' : 'Selfie de Rafael e a esposa com o Pão de Açúcar ao fundo' },
@@ -84,7 +85,7 @@ export function getContent(lang: Lang) {
     { title: 'AI for investment research', text: 'Agents that read filings and earnings calls, tools on your own data.' }
   ] : [
     { title: 'Alocação de ativos', text: 'Modelos estratégicos e táticos, views Black-Litterman, orçamento de risco.' },
-    { title: 'Construção de carteiras', text: 'Otimização com restrições reais, fatores, rebalanceamento.' },
+    { title: 'Construção de portfólios', text: 'Otimização com restrições reais, fatores, rebalanceamento.' },
     { title: 'Investimentos sistemáticos', text: 'Da ideia a regras testadas: sinais, backtests robustos, monitoramento.' },
     { title: 'IA para research', text: 'Agentes que leem filings e teleconferências, ferramentas com seus dados.' }
   ];
