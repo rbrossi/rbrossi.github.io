@@ -20,5 +20,5 @@ button{font:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:2px solid #1E3A5F;outline-offset:3px;border-radius:4px}
 .ft a:focus-visible{outline-color:#FAFAF7}
 .row{scrollbar-color:#1E3A5F44 transparent}
-.hero{background:url(/img/grain.png) 0 0/256px,#E8D2BA;padding-bottom:124px}
-.collage{flex:0 0 auto;width:min(300px,70vw);height:auto;margin:0 auto;display:block;-webkit-mask:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%)}
+.hero{padding-bottom:124px}
+.collage{flex:0 0 auto;width:min(340px,72vw);height:auto;margin:0 auto;display:block;transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 12px 22px rgba(30,58,95,.16))}
