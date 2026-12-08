@@ -198,7 +198,7 @@ const grain = (seed: number, scale: number) => `<feTurbulence type="fractalNoise
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
 <button type="button" data-cal-link="rafael-rossi-lbctov/15min" data-cal-namespace="15min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' style="border: 1.5px solid #1E3A5F; border-radius: 999px; background: #FFFFFF; color: #1E3A5F; padding: 13px 26px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{t.introCta}</button>
-<div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a class="ln" target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
+<div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
 </div>
 </div>
 <div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 12px 28px #1E3A5F1A">
@@ -219,15 +219,15 @@ const grain = (seed: number, scale: number) => `<feTurbulence type="fractalNoise
 <h2>{t.nWriting}</h2>
 <div style="display: flex; gap: 40px; flex-wrap: wrap">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 4px">
-<div style="margin-bottom: 8px"><a class="ln" target="_blank" rel="noopener" href="https://underfit.substack.com/" style="font-size: 26px">Underfit</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.underfit}</div></div>
+<div style="margin-bottom: 8px"><a target="_blank" rel="noopener" href="https://underfit.substack.com/" style="font-size: 26px">Underfit</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.underfit}</div></div>
 {underfit.map((post) => (<>
 <a target="_blank" rel="noopener" href={post.url} style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>{post.title}</span><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; white-space: nowrap">{post.date}</span></a>
 </>))}
 </div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<div style="margin-bottom: 8px"><a class="ln" target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/" style="font-size: 26px">{t.personalName}</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.personal}</div></div>
+<div style="margin-bottom: 8px"><a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/" style="font-size: 26px">{t.personalName}</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.personal}</div></div>
 <a target="_blank" rel="noopener" href="https://rafaelrossi.substack.com/p/sugestocracia-e-o-profissionalismo" style="display: flex; justify-content: space-between; gap: 16px; text-decoration: none; padding: 9px 0; border-bottom: 1px solid #1E3A5F22"><span>Sugestocracia e o profissionalismo de palco</span><span style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; white-space: nowrap">Nov 2026</span></a>
-<a class="ln" target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" style="margin-top: 12px; align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F">{t.allSubstack} ↗</a>
+<a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" style="margin-top: 12px; align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F">{t.allSubstack} ↗</a>
 </div>
 </div>
 </section>
