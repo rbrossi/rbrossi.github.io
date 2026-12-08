@@ -33,6 +33,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1E3A5F;outline-offset:3p
 .lead-h{margin:0;font:700 clamp(30px,3.1vw,42px)/1.08 var(--head);letter-spacing:-.015em;text-wrap:balance}
 .deck{margin:14px 0 0;font:italic 21px/1.4 Newsreader,Georgia,serif;color:#33302B;padding-bottom:16px;border-bottom:1px solid #14141433}
 .lead-p{margin:16px 0 0;font-size:18px;line-height:1.6;text-wrap:pretty}
+.lead-p::first-letter{float:left;font:700 64px/.82 var(--head);margin:6px 8px 0 0}
 .lead-find{margin:12px 0 0;font-size:18px}
 .lead-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
 .collage{width:100%;max-width:400px;height:auto;display:block;transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 12px 22px rgba(30,58,95,.16))}
