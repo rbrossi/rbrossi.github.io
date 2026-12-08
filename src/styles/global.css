@@ -3,13 +3,13 @@ body{margin:0;background:#FAFAF7}
 .paper{background:#FAFAF7 url(/img/grain.png) repeat;background-size:256px}
 .sheet-wrap{position:relative;margin-top:-28px;filter:drop-shadow(0 -1px 1px rgba(20,20,20,.16)) drop-shadow(0 -4px 9px rgba(20,20,20,.06))}
 .sheet{-webkit-mask:url(/img/edge.png) 0 0/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 27px) no-repeat;mask:url(/img/edge.png) 0 0/1200px 28px repeat-x,linear-gradient(#000,#000) 0 27px/100% calc(100% - 27px) no-repeat}
-.s-graph{background:url(/img/graph.png) 0 0/256px,url(/img/grain.png) 0 0/256px,#FCFCFA}
+.s-paper{background:url(/img/grain.png) 0 0/256px,#FFFEFB}
 .s-white{background:url(/img/grain.png) 0 0/256px,#FFFFFF}
 .s-topo{background:url(/img/topo.png) 0 0/512px,url(/img/grain.png) 0 0/256px,#F2F2EE}
 .s-base{background:url(/img/grain.png) 0 0/256px,#FAFAF7}
 .wrap{max-width:900px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
-a{color:#141414;text-decoration:underline;text-decoration-color:#1E3A5F66;text-underline-offset:4px}
-a:hover{color:#1E3A5F;text-decoration-color:#1E3A5F}
+a{color:#141414;text-decoration:underline;text-decoration-color:#1E3A5F80;text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{color:#1E3A5F;text-decoration-color:#E0571F;text-decoration-thickness:2px}
 button{font:inherit;cursor:pointer}
 .pol:nth-child(3n+1){transform:rotate(-2deg)}.pol:nth-child(3n+2){transform:rotate(1.4deg) translateY(6px)}.pol:nth-child(3n){transform:rotate(-.6deg) translateY(-2px)}
 .ft{background:url(/img/grain-dark.png) 0 0/256px,#1E3A5F}
@@ -20,9 +20,28 @@ button{font:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:2px solid #1E3A5F;outline-offset:3px;border-radius:4px}
 .ft a:focus-visible{outline-color:#FAFAF7}
 .row{scrollbar-color:#1E3A5F44 transparent}
-.hero{padding-bottom:124px}
-.collage{flex:0 0 auto;width:min(340px,72vw);height:auto;margin:0 auto;display:block;transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 12px 22px rgba(30,58,95,.16))}
-@media (max-width:480px){h2{font-size:32px!important}}
-.sec::after{content:"";display:block;width:120px;height:12px;margin-top:6px;background:url(/img/line.svg) 0 0/100% 100% no-repeat}
+/* Hero: a white sheet on graph paper */
+.hero{padding-bottom:124px;background:url(/img/graph.png) 0 0/256px,url(/img/grain.png) 0 0/256px,#FCFCFA}
+.hero-sheet{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:72px 72px 76px;box-sizing:border-box;transform:rotate(-.5deg);box-shadow:0 1px 2px #0000001F,0 18px 40px #1E3A5F24}
+.collage{flex:0 0 auto;width:min(300px,72vw);height:auto;margin:0 auto;display:block;transform:rotate(2deg);filter:drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 10px 18px rgba(30,58,95,.16))}
+h2{margin:0;font-weight:400;font-size:50px;line-height:1;letter-spacing:-.02em;color:#1E3A5F}
+.card{background:#FFFFFF;border-radius:10px;box-shadow:0 1px 2px #0000001F,0 12px 28px #1E3A5F1A}
+/* Work: a pencil timeline that starts at the first logo */
+.tl{position:relative;display:flex;flex-direction:column;gap:28px;padding-top:8px}
+.tl-line{position:absolute;left:14px;top:56px;width:24px;height:calc(100% - 96px)}
+.job{position:relative;display:flex;gap:24px;align-items:flex-start}
+.job-logo{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px;margin-top:22px;box-shadow:0 0 0 6px #FFFEFB,0 2px 6px #1E3A5F2E}
+.job-card{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:14px;padding:26px 30px 28px}
+.dots{margin:0;padding:0;list-style:none;font-size:20px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
+.dots li{position:relative;padding-left:22px}
+.dots li::before{content:"•";content:"•"/"";position:absolute;left:1px;top:0;color:#262C35}
+@media (max-width:640px){
+.hero-sheet{padding:36px 28px 40px;gap:36px}
+.tl-line{left:8px;top:46px}
+.job{gap:14px}
+.job-logo{width:40px;height:40px;flex-basis:40px;margin-top:18px}
+.job-card{padding:22px 20px 24px}
+h2{font-size:40px}
+}
 a.ln{text-decoration:none;background:url(/img/line.svg) 0 100%/100% 7px no-repeat;padding-bottom:5px}
 a.ln:hover{color:#C9461C}

@@ -5,7 +5,7 @@ export function getContent(lang: Lang) {
   const en = lang === 'en';
   const T = en ? {
     nWork: 'Work', nEdu: 'Education', nAbout: 'About', nProjects: 'Projects', nPhotos: 'Photos', nBooks: 'What I’ve been reading', nWriting: 'Writing',
-    hi: 'Hi, I’m Rafael.', title: 'I work with data and code at JMR Investing. Outside work I read, write a little and build small projects.',
+    hi: 'Hi, I’m', stack: 'Tech stack:', links: ['Say hi on ', ', read me on ', ', or see the code on ', '.'], title: 'I work with data and code at JMR Investing. Outside work I read, write a little and build small projects.',
     eduCS: 'B.Sc. in Computer Science', eduDS: 'Specialization in Data Science',
     coruj: 'An AI English speaking coach for Brazilians. You talk, it talks back, and every mistake comes back explained in Portuguese.',
     photosIntro: 'Trips, cars and whatever else ends up on my camera roll.', 
@@ -14,7 +14,7 @@ export function getContent(lang: Lang) {
     nConsult: 'Let’s talk', helpLabel: 'What I can help with', consultTitle: 'One-hour session', consultText: 'If you’re stuck on something in investing, data or AI, we can spend an hour on it together. I’ll share what I’ve learned so far and send you a short written summary afterwards. Payment is made when you book.', consultTag1: '60 min', consultTag2: 'Video call', consultTag3: 'English or Portuguese', introTitle: 'Intro call', introText: 'Tell me what you’re working on and we’ll see whether I’m the right person to help. No commitment.', free: 'Free', introCta: 'Book intro call', consultCta: 'Book a session', consultAlt: 'or open the booking page',
   } : {
     nWork: 'Trajetória', nEdu: 'Formação', nAbout: 'Sobre', nProjects: 'Projetos', nPhotos: 'Fotos', nBooks: 'O que tenho lido', nWriting: 'Escrita',
-    hi: 'Oi, eu sou o Rafael.', title: 'Trabalho com dados e código na JMR Investing. Fora do trabalho, leio, escrevo um pouco e faço pequenos projetos.',
+    hi: 'Oi, eu sou o', stack: 'Tecnologias:', links: ['Fale comigo no ', ', leia meus textos no ', ' ou veja meu código no ', '.'], title: 'Trabalho com dados e código na JMR Investing. Fora do trabalho, leio, escrevo um pouco e faço pequenos projetos.',
     eduCS: 'Bacharelado em Ciência da Computação', eduDS: 'Especialização em Ciência de Dados',
     coruj: 'Um app para praticar inglês conversando por áudio com IA, feito para brasileiros. Você manda um áudio, recebe a resposta também em áudio, e cada erro vem corrigido com a explicação em português.',
     photosIntro: 'Viagens, carros e o que mais for parar no rolo da câmera.', 
@@ -34,25 +34,25 @@ export function getContent(lang: Lang) {
     'Hoje estou de volta a Timbó, trabalhando remoto nos sistemas de pesquisa e dados de um book long-short de ações na JMR Investing. Na Underfit, monto uma carteira long-short de ações em público. O resto é projetos paralelos, livros, academia, video game, filmes, cozinha e churrasco.'
   ];
   const work = [
-    { logo: '/img/logos/jmr.jpg', role: 'AI Equity Research Engineer', org: 'JMR Investing', when: en ? 'MAY 2026 – NOW' : 'MAI 2026 – HOJE', place: en ? 'REMOTE' : 'REMOTO',
+    { logo: '/img/logos/jmr.jpg', role: 'AI Equity Research Engineer', org: 'JMR Investing', meta: en ? 'Remote, since May 2026' : 'Remoto, desde mai. 2026',
       desc: en ? ['Building an AI-first equity research tool from scratch: proprietary factor scores, sell-side research and external data in one place.', 'Running the data framework end to end, from raw sources to what the model sees.', 'Covering names directly: filings, earnings and sell-side, read through to a written view.']
                : ['Construindo do zero uma ferramenta de pesquisa de ações com IA: fatores proprietários, research sell-side e dados externos num só lugar.', 'Toco o framework de dados de ponta a ponta, da fonte bruta ao que o modelo enxerga.', 'Cubro empresas diretamente: filings, resultados e sell-side, até uma tese escrita.'],
-      stack: ['Python', 'Azure', 'FastAPI', 'PostgreSQL', 'Claude Code'] },
-    { logo: '/img/logos/nu.jpg', role: 'Quantitative Researcher', org: 'Nu Asset Management', when: en ? 'AUG 2023 – MAY 2026' : 'AGO 2023 – MAI 2026', place: 'SÃO PAULO',
+      stack: ['Python', 'Azure', 'FastAPI', 'PostgreSQL'] },
+    { logo: '/img/logos/nu.jpg', role: 'Quantitative Researcher', org: 'Nu Asset Management', meta: en ? 'São Paulo, Aug 2023 to May 2026' : 'São Paulo, ago. 2023 a mai. 2026',
       desc: en ? ['Researched and developed the Nu Ibov Smart High Beta and Low Volatility ETFs (HIGH11, LVOL11).', 'Maintained the Nu Seleção asset allocation models, inspired by Black-Litterman and Markowitz.', 'Designed and ran the backtest engine for the proprietary ETFs.']
                : ['Pesquisei e desenvolvi os ETFs Nu Ibov Smart High Beta e Low Volatility (HIGH11, LVOL11).', 'Mantive os modelos de alocação da Nu Seleção, inspirados em Black-Litterman e Markowitz.', 'Desenhei e mantive o motor de backtest dos ETFs proprietários.'],
       stack: ['Python', 'Pandas', 'Scikit-learn', 'Databricks', 'Plotly', 'Streamlit', 'Agentic AI'] },
-    { logo: '/img/logos/asa.png', role: 'Data Analyst', org: 'ASA Investments', when: en ? 'MAY 2021 – FEB 2023' : 'MAI 2021 – FEV 2023', place: 'RIO DE JANEIRO',
+    { logo: '/img/logos/asa.png', role: 'Data Analyst', org: 'ASA Investments', meta: en ? 'Rio de Janeiro, May 2021 to Feb 2023' : 'Rio de Janeiro, mai. 2021 a fev. 2023',
       desc: en ? ['Built and ran the firm’s dashboard for the equity team.', 'Designed a backtest framework for long-short and momentum strategies.', 'Gathered alternative data through scraping, APIs and government datasets.']
                : ['Construí e mantive o dashboard da gestora para o time de ações.', 'Desenhei um framework de backtest para estratégias long-short e momentum.', 'Coletei dados alternativos via scraping, APIs e bases do governo.'],
       stack: ['Bloomberg Terminal', 'Python', 'Django', 'PostgreSQL', 'Azure', 'Plotly'] },
-    { logo: '/img/logos/ambev.jpg', role: en ? 'Data Analyst, DevOps and Infrastructure' : 'Analista de Dados, DevOps e Infraestrutura', org: 'Ambev Tech', when: en ? 'NOV 2018 – MAY 2021' : 'NOV 2018 – MAI 2021', place: 'BLUMENAU',
-      steps: [{ role: en ? 'Data Analyst' : 'Analista de Dados', when: en ? 'OCT 2020 – MAY 2021' : 'OUT 2020 – MAI 2021' }, { role: en ? 'DevOps Engineer' : 'Engenheiro DevOps', when: en ? 'NOV 2019 – OCT 2020' : 'NOV 2019 – OUT 2020' }, { role: en ? 'Infrastructure Analyst' : 'Analista de Infraestrutura', when: 'NOV 2018 – NOV 2019' }],
+    { logo: '/img/logos/ambev.jpg', role: en ? 'Data Analyst, DevOps and Infrastructure' : 'Analista de Dados, DevOps e Infraestrutura', org: 'Ambev Tech', meta: en ? 'Blumenau, Nov 2018 to May 2021' : 'Blumenau, nov. 2018 a mai. 2021',
+      steps: [{ role: en ? 'Data Analyst' : 'Analista de Dados', when: en ? 'Oct 2020 to May 2021' : 'out. 2020 a mai. 2021' }, { role: en ? 'DevOps Engineer' : 'Engenheiro DevOps', when: en ? 'Nov 2019 to Oct 2020' : 'nov. 2019 a out. 2020' }, { role: en ? 'Infrastructure Analyst' : 'Analista de Infraestrutura', when: en ? 'Nov 2018 to Nov 2019' : 'nov. 2018 a nov. 2019' }],
       desc: en ? ['Built ML models (XGBoost, LightGBM) for logistics and warehouse operations; ran a platform deploying 100+ models.', 'Architected Azure solutions and CI/CD with GitHub Actions and Azure DevOps.', 'Started on infrastructure monitoring and automation for AB InBev.']
                : ['Modelos de ML (XGBoost, LightGBM) para logística e armazéns; plataforma com mais de 100 modelos em produção.', 'Arquitetura na Azure e CI/CD com GitHub Actions e Azure DevOps.', 'Comecei em monitoramento e automação de infraestrutura da AB InBev.'],
       stack: ['Python', 'Scikit-learn', 'SQL Server', 'Azure', 'Kubernetes', 'Datadog'] },
-    { logo: '/img/logos/unifique.png', role: en ? 'Technical Support Coordinator' : 'Coordenador de Suporte Técnico', org: 'Unifique', when: en ? 'MAR 2013 – APR 2018' : 'MAR 2013 – ABR 2018', place: 'TIMBÓ',
-      steps: [{ role: en ? 'Technical Support Coordinator' : 'Coordenador de Suporte Técnico', when: en ? 'SEP 2014 – APR 2018' : 'SET 2014 – ABR 2018' }, { role: en ? 'Technical Support Analyst' : 'Analista de Suporte Técnico', when: en ? 'MAR 2013 – SEP 2014' : 'MAR 2013 – SET 2014' }],
+    { logo: '/img/logos/unifique.png', role: en ? 'Technical Support Coordinator' : 'Coordenador de Suporte Técnico', org: 'Unifique', meta: en ? 'Timbó, Mar 2013 to Apr 2018' : 'Timbó, mar. 2013 a abr. 2018',
+      steps: [{ role: en ? 'Technical Support Coordinator' : 'Coordenador de Suporte Técnico', when: en ? 'Sep 2014 to Apr 2018' : 'set. 2014 a abr. 2018' }, { role: en ? 'Technical Support Analyst' : 'Analista de Suporte Técnico', when: en ? 'Mar 2013 to Sep 2014' : 'mar. 2013 a set. 2014' }],
       desc: en ? ['Led a 27-person support team at Santa Catarina’s largest internet provider.', 'Trained new analysts to solve high-complexity problems, and hired them.', 'Started as an analyst on the ISP backbone: VLAN, MPLS, fiber and radio links.']
                : ['Liderei um time de 27 pessoas no suporte da maior provedora de Santa Catarina.', 'Treinei e contratei analistas para resolver problemas de alta complexidade.', 'Comecei como analista no backbone do provedor: VLAN, MPLS, fibra e rádio.'],
       stack: ['Networking', 'Zabbix', 'Nagios', 'Linux'] }
@@ -75,8 +75,8 @@ export function getContent(lang: Lang) {
     { name: 'Ko Rang Nok', cap: en ? 'THAILAND, 2017' : 'TAILÂNDIA, 2017', img: '/img/photos/thailand.jpg', alt: en ? 'Selfie of Rafael in a life jacket between the limestone cliffs of Ko Rang Nok' : 'Selfie de Rafael de colete salva-vidas entre os paredões de calcário de Ko Rang Nok' }
   ];
   const edu = [
-    { title: T.eduDS, logo: '/img/logos/furb.png', when: 'FURB, BLUMENAU, 2019 – 2022' },
-    { title: T.eduCS, logo: '/img/logos/furb.png', when: 'FURB, BLUMENAU, 2014 – 2019' }
+    { title: T.eduDS, logo: '/img/logos/furb.png', when: en ? 'FURB, Blumenau, 2019 to 2022' : 'FURB, Blumenau, 2019 a 2022' },
+    { title: T.eduCS, logo: '/img/logos/furb.png', when: en ? 'FURB, Blumenau, 2014 to 2019' : 'FURB, Blumenau, 2014 a 2019' }
   ];
   const helps = en ? [
     { title: 'Asset allocation', text: 'Strategic and tactical models, Black-Litterman views, risk budgets.' },

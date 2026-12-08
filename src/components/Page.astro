@@ -10,6 +10,16 @@ const pill = (on: boolean) => 'display: inline-flex; align-items: center; text-d
 const site = 'https://rbrossi.github.io';
 const url = en ? site + '/' : site + '/pt/';
 const description = t.title;
+const ext = { target: '_blank', rel: 'noopener' };
+// Hand-drawn pencil strokes: the Work timeline and the —//— divider in each card.
+const tlMain = 'M12 4C8.0 63 16.0 110 12.0 136S14.6 226 11.9 263S9.5 351 11.9 387S9.2 478 12.0 516S8.1 606 11.7 644S15.8 730 11.6 764S15.5 855 12.3 893S8.1 985 11.8 1024S9.3 1116 12.0 1156S14.4 1243 11.8 1278S15.9 1375 12.0 1420S15.5 1513 11.9 1553S9.1 1642 12.4 1678S9.5 1765 12.2 1799S15.7 1889 11.6 1927S9.5 2024 12.5 2068S14.9 2164 11.8 2208S15.5 2306 11.6 2351S8.1 2442 12.2 2481S9.4 2571 12.5 2609S14.4 2700 11.8 2738S15.7 2825 12.6 2860S14.9 2946 12.6 2980S16.0 3078 12.4 3124S9.1 3221 11.6 3265S14.6 3358 11.9 3399S15.4 3488 11.8 3524S8.9 3617 12.4 3658S8.8 3749 11.6 3787S9.5 3876 11.5 3913S8.5 4002 12.1 4038S9.0 4133 11.4 4176S15.8 4270 11.9 4312S14.8 4401 11.9 4438S9.2 4532 11.9 4573S15.9 4669 12.0 4713S9.1 4800 11.7 4834S8.8 4923 11.7 4960S8.0 5051 11.8 5090S16.1 5178 12.2 5213S8.7 5310 11.5 5355S9.0 5444 12.2 5481S15.9 5577 12.0 5621S15.0 5717 11.9 5761S8.1 5855 11.7 5896S9.5 5992 12.5 6036';
+const tlSoft = 'M12.6 4C8.6 63 16.6 110 12.6 136S15.5 229 12.2 270S9.6 367 12.6 411S9.6 507 13.1 550S8.9 647 12.2 692S15.3 785 12.3 826S9.3 914 13.1 949S8.8 1044 12.5 1087S8.5 1185 12.2 1230S16.6 1320 12.9 1357S15.5 1446 13.0 1483S8.6 1572 12.1 1609S15.3 1701 12.3 1741S8.5 1839 12.0 1884S8.6 1982 12.2 2028S10.0 2114 13.1 2148S9.2 2242 12.6 2284S15.1 2373 12.2 2410S8.9 2508 12.2 2554S10.1 2650 12.7 2693S8.9 2789 12.9 2832S10.0 2927 12.8 2970S9.1 3060 12.1 3097S8.6 3189 12.1 3228S15.8 3323 12.5 3366S9.5 3461 12.7 3504S15.2 3590 12.3 3624S16.5 3714 12.4 3752S9.3 3843 12.1 3881S15.9 3973 12.9 4013S9.4 4103 12.3 4140S15.9 4238 13.1 4284S15.3 4379 12.3 4421S15.1 4518 13.1 4563S16.7 4652 13.2 4688S10.2 4784 12.1 4827S15.5 4916 12.0 4953S15.3 5045 12.7 5084S8.9 5172 12.4 5208S9.4 5296 12.2 5331S16.1 5426 13.0 5468S16.4 5565 13.1 5609S15.2 5703 12.1 5744S9.9 5838 12.8 5880S8.8 5967 12.3 6002';
+const rules = [
+  { l: 'M2 4.6C120 3.2 240 5.4 360 4.1S600 3.3 720 4.7 900 5.2 996 4', s1: 'M3.4 14.2C5.2 10 6.8 6 8.8 1.8', s2: 'M12.6 14.4C14.3 10.2 16 6.2 18.2 2', r: 'M4 3.9C130 5.1 260 3.3 390 4.6S630 5.3 760 3.8 920 3.5 998 4.6' },
+  { l: 'M2 3.8C130 5.2 250 3.4 380 4.5S620 5.2 740 3.9 910 3.6 996 4.7', s1: 'M3.2 14.4C5 10.2 6.9 6.1 8.9 2', s2: 'M12.8 14.2C14.4 10 16.1 6 18 1.8', r: 'M4 4.7C120 3.4 250 5.3 380 4S640 3.4 770 4.8 920 5 998 3.9' },
+  { l: 'M2 4.2C110 5 260 3.5 370 4.4S610 4.9 730 3.7 905 4.9 996 4.1', s1: 'M3.6 14C5.3 10.1 7 6.2 9 2.1', s2: 'M12.4 14.3C14.2 10.4 15.8 6.1 17.9 2.2', r: 'M4 4.3C140 3.6 250 5 400 4.1S650 3.6 780 4.6 930 4.4 998 3.8' },
+];
+const grain = (seed: number, scale: number) => `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}" result="wob"/><feDisplacementMap in="SourceGraphic" in2="wob" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="${seed + 7}" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.5" result="tooth"/><feComposite in="rough" in2="tooth" operator="in"/>`;
 ---
 <!doctype html>
 <html lang={en ? 'en' : 'pt-BR'}>
@@ -31,10 +41,10 @@ const description = t.title;
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="paper" style="color: #141414; font-family: Newsreader, Georgia, serif; font-size: 18px; line-height: 1.6">
+<div class="paper" style="color: #141414; font-family: 'EB Garamond', Georgia, serif; font-size: 20px; line-height: 1.6">
 
 <div class="hero">
 <header id="top" style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap">
@@ -44,51 +54,60 @@ const description = t.title;
 </div>
 </header>
 
-<section style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; display: flex; gap: 56px; align-items: center; flex-wrap: wrap">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(40px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.015em">{t.hi}</h1>
-<p style="margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; max-width: 30em; text-wrap: pretty">{t.title}</p>
-<div style="display: flex; gap: 20px; align-items: center">
-<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" aria-label="LinkedIn" title="LinkedIn" style="display: flex; color: #1E3A5F"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a>
-<a target="_blank" rel="noopener" href="https://substack.com/@rafaelrossi" aria-label="Substack" title="Substack" style="display: flex; color: #1E3A5F"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"></path></svg></a>
-<a target="_blank" rel="noopener" href="https://github.com/rbrossi" aria-label="GitHub" title="GitHub" style="display: flex; color: #1E3A5F"><svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
-</div>
+<section style="max-width: 1040px; margin: 0 auto; padding: 16px 24px 0; box-sizing: border-box">
+<div class="hero-sheet s-paper">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(56px, 8vw, 88px); line-height: 0.95; letter-spacing: -0.03em; color: #1E3A5F">{t.hi}<br><span style="font-style: italic; color: #141414">Rafael</span><span style="color: #E0571F">.</span></h1>
+<p style="margin: 0; font-size: clamp(21px, 2.2vw, 24px); line-height: 1.5; max-width: 22em; text-wrap: pretty">{t.title}</p>
+<p style="margin: 0; font-size: clamp(21px, 2.2vw, 24px); line-height: 1.5">{t.links[0]}<a {...ext} href="https://www.linkedin.com/in/rbrossi/">LinkedIn</a>{t.links[1]}<a {...ext} href="https://substack.com/@rafaelrossi">Substack</a>{t.links[2]}<a {...ext} href="https://github.com/rbrossi">GitHub</a>{t.links[3]}</p>
 </div>
 <img src="/img/collage.webp" alt={en ? 'Collage portrait of Rafael: a sepia photo on torn navy and blue paper, with graph paper, tape and a stock chart clipping' : 'Retrato em colagem de Rafael: uma foto sépia sobre papel rasgado azul-marinho e azul, com papel quadriculado, fita adesiva e um recorte de gráfico de ações'} width="720" height="925" fetchpriority="high" class="collage">
+</div>
 </section>
 </div>
 
-<div class="sheet-wrap"><div class="sheet s-graph"><div class="wrap" style="padding-top: 112px; padding-bottom: 144px; display: flex; flex-direction: column; gap: 56px">
-<section id="work" style="display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nWork}</h2></div>
-{work.map((job) => (<>
-<article style="display: flex; gap: 22px; align-items: flex-start; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
-<img src={job.logo} alt={`${job.org} logo`} width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px">
-<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
-{job.single && (<><div><div style="font-size: 24px; line-height: 1.25">{job.role}</div><div style="color: #1E3A5F; font-weight: 500">{job.org}</div></div></>)}
-{job.multi && (<><div style="font-size: 24px; line-height: 1.25; color: #1E3A5F">{job.org}</div></>)}
-<div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em; text-align: right">{job.when}<br>{job.place}</div>
-</div>
-{job.multi && (<><div style="display: flex; flex-direction: column; border-left: 2px solid #1E3A5F33; padding-left: 16px; gap: 6px">
-{job.steps.map((sp) => (<><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline"><div style="font-size: 19px">{sp.role}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{sp.when}</div></div></>))}
+<div class="sheet-wrap"><div class="sheet s-paper"><div class="wrap" style="padding-top: 124px; padding-bottom: 144px; display: flex; flex-direction: column; gap: 96px">
+<section id="work" style="display: flex; flex-direction: column; gap: 24px">
+<h2>{t.nWork}</h2>
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs>
+<filter id="pencil" x="-100%" y="-1%" width="300%" height="102%" set:html={grain(4, 1.8)}></filter>
+<filter id="pencil-h" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="8" set:html={grain(7, 1.4)}></filter>
+<filter id="pencil-s" filterUnits="userSpaceOnUse" x="0" y="0" width="22" height="16" set:html={grain(3, 1.2)}></filter>
+</defs></svg>
+<div class="tl">
+<svg class="tl-line" aria-hidden="true" viewBox="0 0 24 6000" preserveAspectRatio="xMidYMin slice"><g filter="url(#pencil)" fill="none" stroke="#3D4654" stroke-linecap="round"><path d={tlMain} stroke-width="1.3" stroke-opacity="0.8" stroke-dasharray="10 7 6 8 12 6 8 9"></path><path d={tlSoft} stroke-width="0.8" stroke-opacity="0.35" stroke-dasharray="8 9 11 6 7 8"></path></g></svg>
+{work.map((job, i) => { const r = rules[i % rules.length]; return (<>
+<article class="job">
+<img class="job-logo" src={job.logo} alt={`${job.org} logo`} width="52" height="52" loading="lazy" decoding="async">
+<div class="card job-card">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-weight: 400; font-size: 28px; line-height: 1.15">{job.role}</h3>
+<div style="font-size: 20px; line-height: 1.4; color: #1E3A5F; font-style: italic">{job.org}</div>
+<div style="font-size: 16px; line-height: 1.4; color: #4A4740">{job.meta}</div>
+{job.multi && (<><div style="display: flex; flex-direction: column; gap: 2px; margin-top: 8px">
+{job.steps.map((sp) => (<><div style="font-size: 17px; line-height: 1.4; color: #4A4740"><span style="color: #141414">{sp.role}</span>, {sp.when}</div></>))}
 </div></>)}
-<ul style="margin: 0; padding-left: 18px; font-size: 18px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
-{job.desc.map((d) => (<><li>{d}</li></>))}
-</ul>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-{job.stack.map((st) => (<><span class="chip">{st}</span></>))}
 </div>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 4px">
+<svg viewBox="0 0 1000 8" preserveAspectRatio="xMaxYMid slice" style="display: block; flex: 1 1 0; min-width: 0; height: 8px"><path filter="url(#pencil-h)" d={r.l} fill="none" stroke="#3D4654" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"></path></svg>
+<svg viewBox="0 0 22 16" style="display: block; flex: 0 0 22px; width: 22px; height: 16px"><g filter="url(#pencil-s)" fill="none" stroke="#3D4654" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"><path d={r.s1}></path><path d={r.s2}></path></g></svg>
+<svg viewBox="0 0 1000 8" preserveAspectRatio="xMinYMid slice" style="display: block; flex: 1 1 0; min-width: 0; height: 8px"><path filter="url(#pencil-h)" d={r.r} fill="none" stroke="#3D4654" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"></path></svg>
+</div>
+<ul class="dots">
+{job.desc.map((d) => (<><li>{d}</li></>))}
+<li><span style="color: #4A4740">{t.stack}</span> {job.stack.join(', ')}</li>
+</ul>
 </div>
 </article>
-</>))}
+</>); })}
+</div>
 </section>
-<section id="education" style="display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nEdu}</h2></div>
+<section id="education" style="display: flex; flex-direction: column; gap: 24px">
+<h2>{t.nEdu}</h2>
 {edu.map((e) => (<>
-<div style="display: flex; gap: 22px; align-items: center; padding: 22px 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div class="card" style="display: flex; gap: 22px; align-items: center; padding: 22px 28px">
 <img src={e.logo} alt="FURB logo" width="52" height="52" loading="lazy" decoding="async" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: 0 0 52px; border: 1px solid #1E3A5F1F">
-<div><div style="font-size: 21px">{e.title}</div><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{e.when}</div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 24px; line-height: 1.2">{e.title}</div><div style="font-size: 16px; line-height: 1.4; color: #4A4740">{e.when}</div></div>
 </div>
 </>))}
 </section>
@@ -96,15 +115,15 @@ const description = t.title;
 
 <div class="sheet-wrap"><div class="sheet s-white"><div class="wrap" style="padding-top: 120px; padding-bottom: 144px; display: flex; flex-direction: column; gap: 112px">
 <section id="about" style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nAbout}</h2></div>
+<h2>{t.nAbout}</h2>
 <div style="font-size: 21px; line-height: 1.65; display: flex; flex-direction: column; gap: 18px">
 {bio.map((p) => (<><p style="margin: 0">{p}</p></>))}
 </div>
 </section>
 
 <section id="projects" style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nProjects}</h2></div>
-<a target="_blank" rel="noopener" href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<h2>{t.nProjects}</h2>
+<a target="_blank" rel="noopener" href="https://corujinha.app" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; text-decoration: none; padding: 28px; background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 12px 28px #1E3A5F1A">
 <div style="flex: 1 1 320px; min-width: 0; max-width: 440px; border: 1px solid #1E3A5F2A; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px #1E3A5F1A">
 <div style="height: 24px; background: #EEEEE9; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF5F57; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #FEBC2E; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="width: 8px; height: 8px; border-radius: 999px; background: #28C840; box-shadow: inset 0 0 0 0.5px #0000001F"></span><span style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #4A4740">corujinha.app</span></div>
 <img src="/img/corujinha-shot.jpg" alt="The corujinha.app home page" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover">
@@ -112,7 +131,7 @@ const description = t.title;
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/img/corujinha-logo.svg" alt="Corujinha logo" style="width: 40px; height: 40px"><span style="font-size: 26px">Corujinha</span></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.coruj}</p>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">OpenAI</span></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.55"><span style="color: #4A4740">{t.stack}</span> Next.js, TypeScript, Supabase, Vercel, OpenAI</p>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F; letter-spacing: 0.06em">CORUJINHA.APP ↗</span>
 </div>
 </a>
@@ -122,7 +141,7 @@ const description = t.title;
 <div class="sheet-wrap"><div class="sheet s-topo"><div class="wrap" style="padding-top: 120px; padding-bottom: 152px">
 <section id="photos" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
-<div style="display: flex; flex-direction: column; gap: 6px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nPhotos}</h2><p style="margin: 0; color: #4A4740">{t.photosIntro}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h2>{t.nPhotos}</h2><p style="margin: 0; color: #4A4740">{t.photosIntro}</p></div>
 <div style="display: flex; gap: 8px">
 <button type="button" data-scroll="photos-row" data-dir="-1" aria-label="Previous photos" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #1E3A5F; background: #FFFFFF; color: #1E3A5F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <button type="button" data-scroll="photos-row" data-dir="1" aria-label="Next photos" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #1E3A5F; background: #FFFFFF; color: #1E3A5F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
@@ -143,7 +162,7 @@ const description = t.title;
 <div class="sheet-wrap"><div class="sheet s-base"><div class="wrap" style="padding-top: 120px; padding-bottom: 144px; display: flex; flex-direction: column; gap: 112px">
 <section id="books" style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nBooks}</h2></div>
+<h2>{t.nBooks}</h2>
 <div style="display: flex; gap: 8px">
 <button type="button" data-scroll="books-row" data-dir="-1" aria-label="Previous books" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #1E3A5F; background: transparent; color: #1E3A5F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <button type="button" data-scroll="books-row" data-dir="1" aria-label="Next books" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #1E3A5F; background: transparent; color: #1E3A5F; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
@@ -162,7 +181,7 @@ const description = t.title;
 
 <div class="sheet-wrap"><div class="sheet s-white"><div class="wrap" style="padding-top: 120px; padding-bottom: 144px">
 <section id="consulting" style="display: flex; flex-direction: column; gap: 20px">
-<h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nConsult}</h2>
+<h2>{t.nConsult}</h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A4740">{t.helpLabel}</div>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #1E3A5F">
@@ -171,7 +190,7 @@ const description = t.title;
 </>))}
 </div>
 </div>
-<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 12px 28px #1E3A5F1A">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 24px; line-height: 1.25">{t.introTitle}</div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.introText}</p>
@@ -182,7 +201,7 @@ const description = t.title;
 <div style="font-size: 14px; color: #4A4740">{t.orLinkedin} <a class="ln" target="_blank" rel="noopener" href="https://www.linkedin.com/in/rbrossi/" style="color: #1E3A5F">LinkedIn ↗</a></div>
 </div>
 </div>
-<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border: 1px solid #1E3A5F1F; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 4px 12px #1E3A5F1F">
+<div style="display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px; background: #FFFFFF; border-radius: 10px; box-shadow: 0 1px 2px #0000001F, 0 12px 28px #1E3A5F1A">
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 24px; line-height: 1.25">{t.consultTitle}</div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.consultText}</p>
@@ -197,7 +216,7 @@ const description = t.title;
 
 <div class="sheet-wrap"><div class="sheet s-base"><div class="wrap" style="padding-top: 120px; padding-bottom: 144px">
 <section id="writing" style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: baseline; gap: 16px"><h2 class="sec" style="margin: 0; font-weight: 400; font-size: 42px">{t.nWriting}</h2></div>
+<h2>{t.nWriting}</h2>
 <div style="display: flex; gap: 40px; flex-wrap: wrap">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 4px">
 <div style="margin-bottom: 8px"><a class="ln" target="_blank" rel="noopener" href="https://underfit.substack.com/" style="font-size: 26px">Underfit</a><div style="font-family: 'IBM Plex Mono', monospace; color: #4A4740; font-size: 12px; letter-spacing: 0.06em">{t.underfit}</div></div>
