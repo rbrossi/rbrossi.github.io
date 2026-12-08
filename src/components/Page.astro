@@ -95,7 +95,7 @@ const grain = (seed: number, scale: number) => `<feTurbulence type="fractalNoise
 </div>
 <ul class="dots">
 {job.desc.map((d) => (<><li>{d}</li></>))}
-<li><span style="color: #4A4740">{t.stack}</span> {job.stack.join(', ')}</li>
+<li><span style="font-style: italic">{t.stack}</span> {job.stack.join(', ')}</li>
 </ul>
 </div>
 </article>
@@ -131,7 +131,7 @@ const grain = (seed: number, scale: number) => `<feTurbulence type="fractalNoise
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><img src="/img/corujinha-logo.svg" alt="Corujinha logo" style="width: 40px; height: 40px"><span style="font-size: 26px">Corujinha</span></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55">{t.coruj}</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.55"><span style="color: #4A4740">{t.stack}</span> Next.js, TypeScript, Supabase, Vercel, OpenAI</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55"><span style="font-style: italic">{t.stack}</span> Next.js, TypeScript, Supabase, Vercel, OpenAI</p>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1E3A5F; letter-spacing: 0.06em">CORUJINHA.APP ↗</span>
 </div>
 </a>
